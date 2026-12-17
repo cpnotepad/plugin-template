@@ -57,7 +57,7 @@ API v1 不运行插件代码。两个版本都不兼容 Notepad++ DLL，不提�
 
 ## API v2：移植选区算法
 
-参考 [独立 Rust 示例](../../../starter-wasm/README.md)。把 Notepad++ DLL 里的纯文本算法与窗口消息分开：`getFuncsArray` 对应稳定命令 ID 和显示名称；`SCI_GETSELTEXT` 对应显式调用后传入的 UTF-8 选区；`SCI_REPLACESEL` 对应返回文本，由宿主作为一次撤销事务提交。快捷键由 NotepadCP 用户设置；不要声明系统快捷键。没有 HWND、Scintilla、Lexilla、EOL/路径回调、生命周期通知或停靠窗口兼容层；在文档中如实列出迁移缺口。
+参考 [开发与移植指南](../../../docs/development.md)。把 Notepad++ DLL 里的纯文本算法与窗口消息分开：`getFuncsArray` 对应稳定命令 ID 和显示名称；`SCI_GETSELTEXT` 对应显式调用后传入的 UTF-8 选区；`SCI_REPLACESEL` 对应返回文本，由宿主作为一次撤销事务提交。快捷键由 NotepadCP 用户设置；不要声明系统快捷键。没有 HWND、Scintilla、Lexilla、EOL/路径回调、生命周期通知或停靠窗口兼容层；在文档中如实列出迁移缺口。
 
 - v2 清单只含 `commands` 贡献，权限恰为 `["commands"]`。每个命令的 `action` 为 `{"op":"wasm","export":"sample_upper"}`，命令 `id` 在以后版本保持稳定。编译 `wasm32-unknown-unknown`，不能用 WASI。将二进制模块写为清单内的 `wasm_hex`，不要放链接或外部载入指令。
 - 导出线性 `memory`、`ncp_buffer() -> i32`、`ncp_capacity() -> i32` 和每个 `(input_len: i32) -> i32` 命令。命令就地写入 UTF-8，返回字节数，负值拒绝，返回零表示空替换。不允许导入或 start 函数；每次调用创建全新实例。
