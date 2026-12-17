@@ -78,3 +78,10 @@ NOTEPADCP_TEMPLATE_MANIFEST="$PWD/../plugin-template/example-notepadcp-plugin.js
 ```
 
 交付时列出清单文件名、版本、各项权限用途、安装和回退方法，区分已实测、仅静态检查与待验证的内容。
+
+## 从 Notepad++ UDL 迁移语法
+
+按 [UDL 导入指南](../../../docs/import-udl.md) 使用本地 Python 标准库转换器。
+输出仅是 API v1 `syntax` 清单。先检查省略警告，再用代表性文件验证高亮；
+需要无省略交付时用 `--strict`。不要把不支持的前缀词、成组分隔符、数字配置、
+词法嵌套、颜色或折叠规则写进宿主不认识的字段，也不要宣称 DLL 或 UDL 完全兼容。

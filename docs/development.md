@@ -88,3 +88,9 @@ A v2 JSON supports up to 32 `commands`, with exact permission
 1024 elements, input 256 KiB, output 1 MiB, 8 million interpreter fuel units.
 See the [repo skill](../.agent/skills/notepadcp-plugin/SKILL.md) for exact ABI
 exports. `src/sdk.rs` is MIT; original starter material is CC0.
+
+## Import an existing syntax definition
+
+See [Notepad++ UDL import](import-udl.md) for the stdlib converter, supported
+syntax mappings, diagnostics and a bilingual fixture. This is a partial
+syntax-data conversion, not a Notepad++ plugin compatibility layer.
