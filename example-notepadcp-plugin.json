@@ -1,0 +1,47 @@
+{
+  "api_version": 1,
+  "id": "example-notepadcp-plugin",
+  "name": "Sample NotepadCP Plugin",
+  "version": "1.0.0",
+  "permissions": [
+    "themes",
+    "syntax"
+  ],
+  "themes": [
+    {
+      "id": "sample-night",
+      "name": "Sample Night",
+      "background": 1774374,
+      "foreground": 16181498,
+      "selection": 3426152,
+      "gutter_background": 1515052,
+      "gutter_foreground": 9149115,
+      "caret": 16777215,
+      "keyword": 13017343,
+      "comment": 9151139,
+      "string": 11066276,
+      "number": 16762506,
+      "markup": 9358836,
+      "accent": 16035318
+    }
+  ],
+  "languages": [
+    {
+      "id": "sample-config",
+      "extensions": [
+        "samplecfg"
+      ],
+      "keywords": [
+        "enabled",
+        "disabled",
+        "setting"
+      ],
+      "line_comments": [
+        "#"
+      ],
+      "quotes": [
+        "\""
+      ]
+    }
+  ]
+}
