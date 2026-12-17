@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-A NotepadCP API v2 starter that converts ASCII letters in selected text to uppercase and preserves non-ASCII characters. Requires the 0.2.0 candidate or a later compatible build.
+A NotepadCP selection command that uppercases ASCII letters without changing non-ASCII text. It runs only after approval and explicit invocation. Use a host that supports the current plugin format.
 
 [Installable example](examples/starter-wasm.json) · [Development and migration guide](../docs/development.md)
 

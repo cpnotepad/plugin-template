@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Convert a conservative subset of local Notepad++ UDL 2.x XML to API v1 JSON."""
+"""Convert a conservative subset of local Notepad++ UDL 2.x XML to a NotepadCP plugin manifest."""
 import argparse
 import collections
 import json
@@ -190,7 +190,7 @@ def convert(u, plugin_id, added_extensions):
         warn("UDL nesting/lexical states are unsupported; all comment and quote rules omitted.")
     if not any(k in lang for k in ("keywords","line_comments","block_comments","quotes")):
         raise ValueError("nothing safely representable; " + "; ".join(issues))
-    manifest = {"api_version":1, "id":plugin_id, "name":name, "version":"1.0.0",
+    manifest = {"format":"notepadcp-plugin", "id":plugin_id, "name":name, "version":"1.0.0",
                 "permissions":["syntax"], "languages":[lang]}
     out = (json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True)+"\n").encode()
     if len(out) > MAX_OUTPUT:

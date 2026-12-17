@@ -3,8 +3,8 @@
 The converter preserves a conservative subset of the
 [Notepad++ User Defined Language system](https://npp-user-manual.org/docs/user-defined-language-system/).
 It needs Python 3 and the standard library only. It reads a local UTF-8
-Notepad++ UDL 2.0/2.1 XML export and writes a single NotepadCP API v1
-`syntax` manifest. It does not load DLLs, run XML content, reach the network,
+Notepad++ UDL 2.0/2.1 XML export and writes a single NotepadCP plugin manifest
+with the `syntax` capability. It does not load DLLs, run XML content, reach the network,
 or install the output. Only convert definitions you have permission to use.
 
 ```sh

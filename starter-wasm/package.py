@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Create the starter's installable v2 manifest from a locally built core Wasm module."""
+"""Create the starter's installable plugin manifest from a locally built core Wasm module."""
 import argparse
 import json
 from pathlib import Path
@@ -15,7 +15,7 @@ def main():
     if len(data) > 64 * 1024 or not data.startswith(b"\x00asm\x01\x00\x00\x00"):
         parser.error("expected binary WebAssembly version 1 no larger than 64 KiB")
     manifest = {
-        "api_version": 2,
+        "format": "notepadcp-plugin",
         "id": "template-wasm-starter",
         "name": "Template Wasm Starter",
         "version": "1.0.0",

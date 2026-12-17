@@ -27,6 +27,8 @@ class UdlImport(unittest.TestCase):
         result = self.run_import(FIXTURE, "--language", "Fixture Config")
         self.assertEqual(result.returncode, 0, result.stderr)
         m = json.loads(self.out.read_bytes())
+        self.assertEqual(m["format"], "notepadcp-plugin")
+        self.assertNotIn("api_version", m)
         self.assertEqual(m["permissions"], ["syntax"])
         self.assertEqual(m["languages"][0], {
             "id":"fixture-udl", "extensions":["fixturecfg","fixtureconf"],

@@ -1,5 +1,5 @@
 {
-  "api_version": 2,
+  "format": "notepadcp-plugin",
   "id": "template-wasm-starter",
   "name": "Template Wasm Starter",
   "version": "1.0.0",

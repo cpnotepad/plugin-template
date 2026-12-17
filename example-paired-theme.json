@@ -1,5 +1,5 @@
 {
-  "api_version": 1,
+  "format": "notepadcp-plugin",
   "id": "example-paired-palette",
   "name": "Sample Day and Night",
   "version": "1.0.0",
