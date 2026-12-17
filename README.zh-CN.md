@@ -9,3 +9,5 @@
 - **API v2：** [Rust/Wasm 示例](starter-wasm/examples/starter-wasm.json) 仅在用户批准插件并主动调用命令时转换选中的文本。需使用 0.2.0 候选版或后续兼容版本。
 
 [开发与移植指南](docs/development.md) · [AI 开发技能](.agent/skills/notepadcp-plugin/SKILL.md)
+
+[MIT 许可证](LICENSE) · [许可说明](docs/licensing.md)

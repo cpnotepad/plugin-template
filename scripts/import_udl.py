@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: CC0-1.0
+# SPDX-License-Identifier: MIT
 """Convert a conservative subset of local Notepad++ UDL 2.x XML to API v1 JSON."""
 import argparse
 import collections

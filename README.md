@@ -9,3 +9,5 @@ Start a theme, syntax highlighter, or text command for NotepadCP.
 - **API v2:** The [Rust/Wasm example](starter-wasm/examples/starter-wasm.json) transforms selected text only when the user approves the plugin and runs its command. It requires the 0.2.0 candidate or a later compatible build.
 
 [Development and migration guide](docs/development.md) · [AI authoring skill](.agent/skills/notepadcp-plugin/SKILL.md)
+
+[MIT License](LICENSE) · [Licensing details](docs/licensing.md)

@@ -85,3 +85,9 @@ NOTEPADCP_TEMPLATE_MANIFEST="$PWD/../plugin-template/example-notepadcp-plugin.js
 输出仅是 API v1 `syntax` 清单。先检查省略警告，再用代表性文件验证高亮；
 需要无省略交付时用 `--strict`。不要把不支持的前缀词、成组分隔符、数字配置、
 词法嵌套、颜色或折叠规则写进宿主不认识的字段，也不要宣称 DLL 或 UDL 完全兼容。
+
+## 许可
+
+本仓当前自有内容使用 MIT；保留 SDK 的 MIT 版权与许可文本。历史 CC0 授权不撤回。
+导入或修改第三方 UDL 时，保留原始许可与所需声明；不得因转换格式而改标 MIT。
+详见 [许可说明](../../../docs/licensing.md)。

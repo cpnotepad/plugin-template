@@ -3,7 +3,7 @@ name = "notepadcp-wasm-starter"
 version = "1.0.0"
 edition = "2024"
 rust-version = "1.89"
-license = "CC0-1.0 AND MIT"
+license = "MIT"
 publish = false
 
 [lib]

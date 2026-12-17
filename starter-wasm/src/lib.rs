@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT
 //! Independent example transformation. The selection command changes ASCII
 //! letters only and preserves Unicode bytes outside the ASCII range.
 #![cfg_attr(target_arch = "wasm32", no_std)]

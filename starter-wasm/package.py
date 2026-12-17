@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: CC0-1.0
+# SPDX-License-Identifier: MIT
 """Create the starter's installable v2 manifest from a locally built core Wasm module."""
 import argparse
 import json

@@ -87,7 +87,7 @@ A v2 JSON supports up to 32 `commands`, with exact permission
 `["commands"]`. Limits: JSON 256 KiB, module 64 KiB, guest memory 2 MiB, table
 1024 elements, input 256 KiB, output 1 MiB, 8 million interpreter fuel units.
 See the [repo skill](../.agent/skills/notepadcp-plugin/SKILL.md) for exact ABI
-exports. `src/sdk.rs` is MIT; original starter material is CC0.
+exports. See [Licensing](licensing.md) for the starter, SDK and historical versions.
 
 ## Import an existing syntax definition
 
