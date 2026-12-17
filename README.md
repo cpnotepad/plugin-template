@@ -1,20 +1,39 @@
 # NotepadCP plugin template
 
-A single data-only JSON file adds the **Sample Night** palette, highlighting for **Sample Config** files and the **Wrap in bold** text command. No compiler or network access is needed to use the plugin.
+Choose the smallest API that meets your goal. **The default sample still works
+in NotepadCP 0.1.0.** Paired themes and new Wasm commands require the 0.2.0
+candidate host or a later compatible build.
 
-**AI 开发指南 / AI authoring guide:** [`.agent/skills/notepadcp-plugin/SKILL.md`](.agent/skills/notepadcp-plugin/SKILL.md). The repository-local skill describes the v1 manifest, exact permissions, working examples, limits and a local test plan. It is not part of the installed plugin.
+| Starter | What you can install |
+| --- | --- |
+| [API v1: legacy sample](example-notepadcp-plugin.json) | Sample Night, .samplecfg highlighting and Wrap in bold |
+| [API v1: paired theme](example-paired-theme.json) | One Sample Day and Night theme with separate light and dark palettes |
+| [API v2: Rust/Wasm command](starter-wasm/README.md) | A portable ASCII uppercase command with independent source and a prebuilt manifest |
+
+**AI 开发指南 / AI authoring guide:** [`.agent/skills/notepadcp-plugin/SKILL.md`](.agent/skills/notepadcp-plugin/SKILL.md). The guide covers manifest format, permissions, runtime limits, migration and local acceptance.
 
 ## Try it
 
-1. Open NotepadCP's plugin manager and choose **Install JSON manifest…**. Select [example-notepadcp-plugin.json](example-notepadcp-plugin.json).
-2. Select **Sample Night** and open [example.samplecfg](example.samplecfg). Check the comment, keywords, quoted text and number.
-3. Select `Hello` and run **Wrap in bold**. Expect `**Hello**`; Undo should restore the selection's original text.
-4. Disable or uninstall the sample in the plugin manager. Uninstall an older copy before installing a revision.
+1. From NotepadCP's **Plugins Admin**, choose **Install JSON manifest** and select the sample. API v2 additionally requires review and approval.
+2. For the legacy sample, switch to **Sample Night** and open [example.samplecfg](example.samplecfg). Check the comment, keywords, quoted text and number. Select `Hello` and invoke **Wrap in bold**, then Undo.
+3. For the paired sample, select **Sample Day and Night** in the light and dark theme preferences. Switch modes or test the system-following mode using your operating system appearance setting.
+4. For the Wasm starter, select `hello 世界`, invoke **Uppercase ASCII**, then Undo. Disable the plugin and verify it disappears from the command menu.
+
+Use a disposable profile by setting `NOTEPADCP_CONFIG_DIR` to an empty
+absolute directory. Uninstall a sample to remove it, or before installing a revision.
 
 ## Make your own
 
-Copy the manifest, choose unique, prefixed IDs for each contribution and set your plugin name and version. Keep `api_version` at 1. Keep only the contributions you need and match `permissions` exactly: `themes` for palettes, `syntax` for languages, `commands` for explicitly invoked selection transforms or snippets.
+For API v1, copy and customize the appropriate JSON, choose unique prefixed
+IDs, set the version, and keep only the contributions you need. Permissions must
+match exactly: `themes` for palettes, `syntax` for languages, `commands` for built-in
+text transformations. Colors are decimal RGB integers, and extensions omit the dot.
 
-Colors are decimal RGB integers (0–16777215). Extensions are lowercase without a leading dot. The host rejects unknown capabilities and fields; this API never executes plugin code or loads native DLLs. See `docs/plugins.md` in the NotepadCP editor repository for the full API and limits.
+For API v2, follow the [standalone Rust starter](starter-wasm/README.md).
+A v2 manifest only provides explicit selection commands. It has no WASI,
+file/network access, native DLL compatibility or background callbacks. The host
+uses the exact file digest for review; replacing the file requires another review.
 
-The example and template are CC0 1.0; you may choose another license for your own plugin.
+The original template examples are [CC0 1.0](LICENSE). The copied helper
+`starter-wasm/src/sdk.rs` is [MIT](starter-wasm/LICENSE-SDK-MIT), including when
+redistributed in the compiled example. Preserve its copyright and license.
