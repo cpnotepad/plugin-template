@@ -46,6 +46,17 @@ description: 在 NotepadCP 插件模板仓库创建、验证浅深主题、语�
 - **高亮：** 必填语言 `id` 和 1–64 个无点扩展名，匹配 `[a-z][a-z0-9_-]{0,63}`，同一清单内不重复。关键词最多 4096 个，每个 1–64 字节，仅字母、数字、下划线或美元符。三类分隔符各最多 8 项，标记非空、无空白且 ≤16 字节。可选 `case_insensitive`（只折叠 ASCII）、`markup`、`markdown`。无正则、嵌套语法或注入；文件上限 2 MiB、最多 100000 个区间。
 - **声明命令：** 用户主动调用后处理当前选区。支持 `wrap`、`insert_snippet`、`uppercase`、`lowercase`、`title_case`、`number_lines`、`sort_lines`、`dedupe_lines`、`json_pretty`、`json_compact`。参数位于 `action`；具体选项看[组合示例](../../../example-notepadcp-plugin.json)和宿主约定。前后缀或片段 ≤16 KiB，输入 ≤256 KiB，输出 ≤1 MiB，行操作 ≤32768 行。
 
+## 0.3.6 SDK 扩展能力
+
+原选择命令和 starter 不变。新增权限必须与实际贡献精确匹配，并按照[中英文 SDK 约定](../../../docs/sdk-preview.md)和目标宿主源码进行审核。目标最低版本 0.3.6，旧宿主不使用这些字段。十三份独立示例：
+
+- [工具栏/快捷键/右键](../../../examples/preview-ui.json)、[会话事件计数](../../../examples/preview-lifecycle-counter.json)、[事件历史](../../../examples/sample-event-history.json)（十类+最近64个类别，明确会话授权，无后台回调）
+- [静态面板](../../../examples/preview-panels.json)、[临时控件面板](../../../examples/sample-panel-controls.json)（专属面板命令，字段 JSON≤16 KiB，不读文档）
+- [文档上下文](../../../examples/preview-document-context.json)、[查找选区](../../../examples/preview-document-search.json)、[确认替换](../../../examples/sample-document-replace.json)、[确认范围编辑](../../../examples/sample-document-edit.json)（最多128项，严格相对 UTF-8 字节范围，有界计划，另行 Apply）
+- [选区另存新文件](../../../examples/preview-text-export.json)、[选择文本导入](../../../examples/sample-text-import.json)、[确认剪贴板输出](../../../examples/sample-clipboard-write.json)、[本插件设置](../../../examples/sample-settings.json)
+
+所有新敏感操作由宿主精确字节批准、主动前台执行和权限隔离，绝不添加任意文件/网络/进程权限或后台任务。使用 `python3 scripts/verify_preview_host.py /absolute/path/to/notepadcp` 验证16份真实 manifest；无工具链下载，无用户配置和真实剪贴板操作。未经实体宿主的窗口/picker测试不声称原生验收。
+
 ## 选区算法与审核
 
 当声明命令不能满足需求时，参考 [Rust/Wasm starter](../../../starter-wasm/README.md)。在相同清单追加动作 `{"op":"wasm","export":"sample_upper"}`，并嵌入一个十六进制 `wasm_hex` 模块；只在至少有一个 Wasm 命令时写模块。可以同包声明主题、语法和固定动作；包含 Wasm 的整包未审核前均不启用。
@@ -60,6 +71,6 @@ description: 在 NotepadCP 插件模板仓库创建、验证浅深主题、语�
 
 1. 执行 `python3 -m unittest discover -s tests -v`。语法或模板单测通过不代表宿主已经验收。
 2. 新进程用 `NOTEPADCP_CONFIG_DIR` 指定空的绝对目录。通过「插件管理 → 安装 JSON 清单」审查名称、能力和摘要。不要改用户日常配置。
-3. 用 `example.samplecfg` 或实际代表性文件验证浅深主题、关键字、注释与 Unicode。选区执行命令，一次撤销恢复原文；禁用后贡献应消失。重复安装同 ID 应拒绝，先卸载再替换。
+3. 用 `example.samplecfg` 或实际代表性文件验证浅深主题、关键字、注释与 Unicode。选区执行命令，一次撤销恢复原文；禁用后贡献应消失。0.3.6 同一非内置 ID 替换需要旧新版本/摘要/权限审阅，降级与同版本替换额外确认；确认前保留原包。
 4. Wasm 要验证未批准安装副本不会注册任何贡献、批准后才能主动运行、重新启动保存精确授权、改一个空白后旧授权失效。使用临时文件检查错误能力被拒绝，不把无效清单当插件交付。
 5. 报告清单、插件版本、实际能力、使用方法和验收结果。独立项目从该模板创建，不嵌套复制旧项目。自有内容使用 MIT，保留 SDK 声明和历史 CC0 权利；外部主题或 UDL 不随导入改成 MIT。详见[许可说明](../../../docs/licensing.md)。

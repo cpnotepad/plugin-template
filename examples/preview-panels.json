@@ -1,0 +1,51 @@
+{
+  "format": "notepadcp-plugin",
+  "id": "template-preview-panels",
+  "name": "Preview Panel Tools",
+  "version": "0.1.0-preview.1",
+  "permissions": [
+    "commands",
+    "panels"
+  ],
+  "commands": [
+    {
+      "id": "template-preview-panels.upper",
+      "name": "Uppercase selection",
+      "action": {
+        "op": "uppercase"
+      }
+    },
+    {
+      "id": "template-preview-panels.lower",
+      "name": "Lowercase selection",
+      "action": {
+        "op": "lowercase"
+      }
+    },
+    {
+      "id": "template-preview-panels.number",
+      "name": "Number lines",
+      "action": {
+        "op": "number_lines"
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "case",
+      "label": "Letter case",
+      "description": "Select text, then click a command.",
+      "buttons": [
+        "template-preview-panels.upper",
+        "template-preview-panels.lower"
+      ]
+    },
+    {
+      "id": "lines",
+      "label": "Line tools",
+      "buttons": [
+        "template-preview-panels.number"
+      ]
+    }
+  ]
+}

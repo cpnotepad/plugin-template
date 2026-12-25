@@ -16,8 +16,7 @@ host does not rewrite or delete older manifests.
 
 For isolated testing, set `NOTEPADCP_CONFIG_DIR` to an empty absolute path and
 launch a new editor process. Use **Plugins Admin → Install JSON manifest**
-and inspect the capabilities. To replace a plugin, uninstall the old manifest
-first. Keep original source and working documents outside the test profile.
+and inspect the capabilities. Starting with 0.3.6, local replacement of the same non-built-in plugin ID opens a review of previous/new version, fingerprint and permissions. Downgrades and same-version replacements require explicit confirmation; cancellation or failure preserves the old file. Keep original source and working documents outside the test profile.
 
 ## Build the exact portable sample
 
@@ -60,8 +59,7 @@ BLAKE3 for exact-byte approval, distinct from the downloadable SHA-256 sums.
    approach that respects UTF-8. Use a fixed declarative action when it suffices.
 4. Express supported highlighters and themes as data in the same manifest, or
    separate projects if they are useful independently. Neither requires Wasm
-   on its own. No DLL hooks, file notifications, extension settings API,
-   docking panel, native lexer, I/O or unattended tasks are available.
+   on its own. No DLL hooks, native notification callbacks, native widgets, native lexer, unrestricted I/O or unattended tasks are available. The 0.3.6 SDK provides [reviewed bounded host contributions](sdk-preview.md).
 
 See the [Notepad++ developer guide](https://npp-user-manual.org/docs/plugins/#how-to-develop-a-plugin)
 and [message reference](https://npp-user-manual.org/docs/plugin-communication/)
@@ -79,3 +77,20 @@ included when one or more commands use `"op": "wasm"`. The host does not grant
 file, network, process, clipboard or other document access, and invokes no
 background callbacks. The [authoring skill](../.agent/skills/notepadcp-plugin/SKILL.md)
 lists the exact exports and resource limits.
+
+
+## Verify the 0.3.6 SDK examples
+
+Use the local v0.3.6 (or compatible newer) source checkout and an existing Rust
+toolchain/cache; no toolchain download or desktop required:
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 scripts/verify_preview_host.py /absolute/path/to/notepadcp
+```
+
+The host probe installs 3 unchanged starters and 13 SDK fixtures in a disposable
+profile (16 manifests). Seven same-name host examples are compared byte-for-byte.
+It exercises actual manager operations, not direct native UI, file pickers,
+clipboard writes or document edit application. See [English and Chinese SDK
+contract](sdk-preview.md) for the permission scopes and limits.

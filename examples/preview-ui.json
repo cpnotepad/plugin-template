@@ -1,0 +1,88 @@
+{
+  "format": "notepadcp-plugin",
+  "id": "template-preview-ui",
+  "name": "Preview command UI",
+  "version": "0.1.0-preview.1",
+  "permissions": [
+    "commands"
+  ],
+  "commands": [
+    {
+      "id": "template-preview-ui.uppercase",
+      "name": "Uppercase selection",
+      "action": {
+        "op": "uppercase"
+      },
+      "default_shortcut": "Ctrl+Alt+Shift+U",
+      "context_menu": "selection",
+      "toolbar": {
+        "light": [
+          "0000",
+          "0180",
+          "03c0",
+          "0660",
+          "0c30",
+          "1818",
+          "300c",
+          "6006",
+          "7ffe",
+          "6006",
+          "6006",
+          "6006",
+          "6006",
+          "0000",
+          "0000",
+          "0000"
+        ]
+      }
+    },
+    {
+      "id": "template-preview-ui.brackets",
+      "name": "Bracket text",
+      "context_menu": "editor",
+      "toolbar": {
+        "light": [
+          "0000",
+          "0180",
+          "03c0",
+          "0660",
+          "0c30",
+          "1818",
+          "300c",
+          "6006",
+          "7ffe",
+          "6006",
+          "6006",
+          "6006",
+          "6006",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "dark": [
+          "0000",
+          "3ffc",
+          "300c",
+          "300c",
+          "300c",
+          "300c",
+          "300c",
+          "300c",
+          "300c",
+          "300c",
+          "300c",
+          "300c",
+          "3ffc",
+          "0000",
+          "0000",
+          "0000"
+        ]
+      },
+      "action": {
+        "op": "wrap",
+        "before": "[",
+        "after": "]"
+      }
+    }
+  ]
+}

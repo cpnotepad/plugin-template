@@ -1,0 +1,41 @@
+{
+  "format": "notepadcp-plugin",
+  "id": "template-preview-document-context",
+  "name": "Preview Document Context",
+  "version": "0.1.0-preview.1",
+  "permissions": [
+    "commands",
+    "document_context"
+  ],
+  "commands": [
+    {
+      "id": "template-preview-document-context.line",
+      "name": "Uppercase current line",
+      "action": {
+        "op": "uppercase"
+      },
+      "input": "current_line",
+      "output": "status"
+    },
+    {
+      "id": "template-preview-document-context.document",
+      "name": "Uppercase selection or document",
+      "action": {
+        "op": "uppercase"
+      },
+      "input": "selection_or_document",
+      "output": "new_document"
+    },
+    {
+      "id": "template-preview-document-context.metadata",
+      "name": "Show document metadata",
+      "input": "document_metadata",
+      "output": "new_document",
+      "action": {
+        "op": "wrap",
+        "before": "",
+        "after": ""
+      }
+    }
+  ]
+}

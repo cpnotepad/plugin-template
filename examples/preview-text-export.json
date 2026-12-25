@@ -1,0 +1,21 @@
+{
+  "format": "notepadcp-plugin",
+  "id": "template-preview-text-export",
+  "name": "Preview Text Export",
+  "version": "0.1.0-preview.1",
+  "permissions": [
+    "commands",
+    "file_export"
+  ],
+  "commands": [
+    {
+      "id": "template-preview-text-export.uppercase",
+      "name": "Save uppercase selection",
+      "action": {
+        "op": "uppercase"
+      },
+      "input": "selection",
+      "output": "save_text_file"
+    }
+  ]
+}
